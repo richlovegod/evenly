@@ -1701,9 +1701,9 @@ once it passes the route's limit (reviews B1-03 and B3-02: a chunked body used t
 - **Language** (Gino, 2026-12-04): a first visit opens in the language chosen before on this
   browser (`evenly.locale`), else in the first of the browser's languages, in its own order, that is
   Chinese or English (English with Chinese further down opens in English; neither listed, English;
-  `i18n.pickLocale`). 中文 / English (`LangSwitch`, each named in itself) sits at the top right of
+  `i18n.pickLocale`). 中文 / English (`LangSwitch`, each named in itself; 中文 / EN in a page header) sits at the top right of
   開始使用 (on the sky picture) and of 登入, 加入群組 and a friend's invite page (in the header's
-  actions, before the ✕ a signed-in person has there; `PageLangSwitch`), the pages a shared link
+  actions, before the ✕ a signed-in person has there; `PageLangSwitch`; also a claim link's page), the pages a shared link
   opens before anyone can read them, and is the first card of 我的 under the identity slip (and the
   yolk add-email card when there is one). A signed-in person's choice saves to the account (PATCH
   /api/me, `changeLocale`), so every device and the emails follow it; with nobody signed in, only

@@ -10,8 +10,7 @@ import s from './LangSwitch.module.css';
 
 /**
  * Each language is named in itself, in both UIs, so people can always find their own. `short` is
- * what a compact switch shows on a screen 360 px wide or less (EN), where the header's title
- * needs the room.
+ * what the compact switch in a page header shows (EN), where the wordmark needs the room.
  */
 const OPTIONS: { value: Locale; label: string; short: string; lang: string }[] = [
   { value: 'zh-TW', label: '中文', short: '中文', lang: 'zh-Hant-TW' },
@@ -29,7 +28,7 @@ export function LangSwitch({
   onChange: (l: Locale) => void;
   /** Test ids of the two options. */
   ids: { zh: string; en: string };
-  /** English as EN on a narrow screen (the header's actions). */
+  /** English as EN (the header's actions); its accessible name stays English. */
   compact?: boolean;
   className?: string;
 }) {
@@ -67,7 +66,7 @@ export function LangSwitch({
 /**
  * The same switch at the top right of a page someone may reach from a shared link before they
  * can read it (登入, 加入群組, a claim link's page, a friend's invite page; Gino, 2026-12-04), in the
- * header's actions, compact on a narrow screen. A signed-in person's choice goes to the account,
+ * header's actions, compact (中文 / EN). A signed-in person's choice goes to the account,
  * as on 我的 (changeLocale).
  */
 export function PageLangSwitch({ ids }: { ids: { zh: string; en: string } }) {
