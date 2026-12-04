@@ -25,6 +25,7 @@ import { actions, useStore } from '../../lib/store';
 import { offerInstallOnce } from '../account/InstallCard';
 import { EmailSheet } from '../auth/EmailSheet';
 import { InAppHint } from '../auth/InAppHint';
+import { PageLangSwitch } from '../auth/LangSwitch';
 import { BarePage, Card, cx, Dash, ErrorLine, Lead, LinkRow, Links, Note, Slip, Tag } from '../auth/Receipt';
 import { openGroup } from '../auth/session';
 import s from './Join.module.css';
@@ -181,7 +182,17 @@ export function JoinPage({ code }: { code: string }) {
   }
 
   const band = (
-    <PageHeader large title={<Wordmark />} actions={signedIn ? <IconButton icon="close" label={t('回到總覽', 'Back to Home')} href="/" /> : undefined} />
+    <PageHeader
+      large
+      title={<Wordmark />}
+      actions={
+        <>
+          {/* 中文 / English: a friend may open the link before they can read the page (Gino, 2026-12-04). */}
+          <PageLangSwitch ids={{ zh: 'join-lang-zh', en: 'join-lang-en' }} />
+          {signedIn ? <IconButton icon="close" label={t('回到總覽', 'Back to Home')} href="/" /> : null}
+        </>
+      }
+    />
   );
 
   if (load.state === 'loading') {

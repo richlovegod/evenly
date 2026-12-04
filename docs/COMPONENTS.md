@@ -123,7 +123,9 @@ Put these exact `data-testid` values on the element a person taps or types into:
   `sheet-close`; the keyboard debug overlay: `vv-debug` (container), `vv-copy`, `vv-clear`,
   `vv-close`.
 - Welcome / login / link: `welcome-name`, `welcome-email`, `welcome-send` (寄驗證碼), `welcome-login`,
-  `welcome-link`, `lang-zh`, `lang-en`, `login-email` (both forms), `login-send` (寄驗證碼),
+  `welcome-link`, `lang-zh`, `lang-en`, `login-lang-zh`, `login-lang-en`, `join-lang-zh`,
+  `join-lang-en`, `invite-lang-zh`, `invite-lang-en` (the 中文 / English at the top right of 登入,
+  加入群組 and a friend's invite page, since 2026-12-04), `login-email` (both forms), `login-send` (寄驗證碼),
   `login-password-toggle` (用密碼登入), `login-password`, `login-submit`, `login-code-toggle`
   (忘記密碼？用驗證碼登入), `link-code`, `link-submit`, `apple-sign-in` (使用 Apple 登入) and
   `google-sign-in` (使用 Google 帳戶登入), on 開始使用, 登入 and the friend invite page, only where

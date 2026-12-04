@@ -27,6 +27,7 @@ import { offerInstallOnce } from '../account/InstallCard';
 import { EmailSheet } from '../auth/EmailSheet';
 import { SignInButtons } from '../auth/SignInButtons';
 import { InAppHint } from '../auth/InAppHint';
+import { PageLangSwitch } from '../auth/LangSwitch';
 import { BarePage, Dash, ErrorLine, LinkRow, Links, Note, Slip } from '../auth/Receipt';
 import { openGroup } from '../auth/session';
 import { inviteAvatarUrl, markAccept, takeAccept } from './inviteFlow';
@@ -124,7 +125,17 @@ export function InvitePage({ code }: { code: string }) {
   }
 
   const band = (
-    <PageHeader large title={<Wordmark />} actions={signedIn ? <IconButton icon="close" label={t('回到總覽', 'Back to Home')} href="/" /> : undefined} />
+    <PageHeader
+      large
+      title={<Wordmark />}
+      actions={
+        <>
+          {/* 中文 / English: a friend may open the link before they can read the page (Gino, 2026-12-04). */}
+          <PageLangSwitch ids={{ zh: 'invite-lang-zh', en: 'invite-lang-en' }} />
+          {signedIn ? <IconButton icon="close" label={t('回到總覽', 'Back to Home')} href="/" /> : null}
+        </>
+      }
+    />
   );
 
   if (load.state === 'loading') {

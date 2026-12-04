@@ -19,6 +19,7 @@ import { showToast } from '../../lib/toast';
 import { CodeStep } from './CodeStep';
 import { cleanEmail, emailOk } from './emailCode';
 import { InAppHint } from './InAppHint';
+import { PageLangSwitch } from './LangSwitch';
 import { BarePage, ErrorLine, LinkRow, Links, Slip } from './Receipt';
 import { goToReturn } from './session';
 import { claimedNotice, clearProviderError, providerError, SignInButtons } from './SignInButtons';
@@ -130,7 +131,7 @@ export function LoginPage() {
   );
 
   return (
-    <BarePage band={<PageHeader title={t('登入', 'Sign in')} back="/welcome" />}>
+    <BarePage band={<PageHeader title={t('登入', 'Sign in')} back="/welcome" actions={<PageLangSwitch ids={{ zh: 'login-lang-zh', en: 'login-lang-en' }} />} />}>
       {mode === 'code' ? (
         <Slip tint="yellow" aria-label={t('用 Email 收驗證碼登入', 'Sign in with a code sent to your email')}>
           {flow.step === 'email' ? (

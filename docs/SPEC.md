@@ -1698,6 +1698,16 @@ once it passes the route's limit (reviews B1-03 and B3-02: a chunked body used t
   this page. No name-only start. Where Apple and Google can work (section 3), 使用 Apple 登入,
   使用 Google 帳戶登入 under it, and a small 或 top the card; they come back to the remembered page,
   so a pending invite or claim goes on.
+- **Language** (Gino, 2026-12-04): a first visit opens in the language chosen before on this
+  browser (`evenly.locale`), else in the first of the browser's languages, in its own order, that is
+  Chinese or English (English with Chinese further down opens in English; neither listed, English;
+  `i18n.pickLocale`). 中文 / English (`LangSwitch`, each named in itself) sits at the top right of
+  開始使用 (on the sky picture) and of 登入, 加入群組 and a friend's invite page (in the header's
+  actions, before the ✕ a signed-in person has there; `PageLangSwitch`), the pages a shared link
+  opens before anyone can read them, and is the first card of 我的 under the identity slip (and the
+  yolk add-email card when there is one). A signed-in person's choice saves to the account (PATCH
+  /api/me, `changeLocale`), so every device and the emails follow it; with nobody signed in, only
+  this browser keeps it.
 - **Login** (登入): 使用 Apple 登入, 使用 Google 帳戶登入 and 或 where they can work (an Apple or
   Google sign-in that came back here says why above them), Email and 寄驗證碼, then the code step (an email without an account asks for a
   name there and makes one); 用密碼登入 shows the email and password form, whose 忘記密碼？用驗證碼登入

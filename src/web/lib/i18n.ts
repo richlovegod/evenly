@@ -7,15 +7,30 @@ import type { Locale } from '../../shared/types';
 
 const KEY = 'evenly.locale';
 
+/**
+ * The language a first visit opens in: the one chosen before on this browser, else the first of
+ * the browser's languages, in its own order, that is Chinese or English; neither listed, English.
+ * The order decides (Gino, 2026-12-04): a phone set to English with Chinese further down the list
+ * opened in Chinese while any Chinese anywhere in it won. Pure, for tests.
+ */
+export function pickLocale(saved: string | null, langs: readonly string[]): Locale {
+  if (saved === 'en' || saved === 'zh-TW') return saved;
+  for (const l of langs) {
+    if (/^zh/i.test(l)) return 'zh-TW';
+    if (/^en/i.test(l)) return 'en';
+  }
+  return 'en';
+}
+
 function detect(): Locale {
+  let saved: string | null = null;
   try {
-    const saved = localStorage.getItem(KEY);
-    if (saved === 'en' || saved === 'zh-TW') return saved;
+    saved = localStorage.getItem(KEY);
   } catch {
     /* ignore */
   }
   const langs = typeof navigator !== 'undefined' ? navigator.languages || [navigator.language] : [];
-  return langs.some(l => /^zh/i.test(l)) ? 'zh-TW' : 'en';
+  return pickLocale(saved, langs.filter((l): l is string => typeof l === 'string'));
 }
 
 let locale: Locale = detect();

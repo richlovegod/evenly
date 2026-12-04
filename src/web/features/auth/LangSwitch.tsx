@@ -1,7 +1,9 @@
-// 中文 / English on the welcome page's sky picture (top right, like the award site's login): two
-// small pills in one outline, the chosen language in yolk.
+// 中文 / English on the welcome page's sky picture (top right, like the award site's login), and
+// since 2026-12-04 at the top right of 登入, 加入群組 and a friend's invite page (PageLangSwitch):
+// two small pills in one outline, the chosen language in yolk.
 
 import type { Locale } from '../../../shared/types';
+import { changeLocale } from '../../lib/changeLocale';
 import { useT } from '../../lib/i18n';
 import { cx } from './Receipt';
 import s from './LangSwitch.module.css';
@@ -44,4 +46,14 @@ export function LangSwitch({
       ))}
     </div>
   );
+}
+
+/**
+ * The same switch at the top right of a page someone may reach from a shared link before they
+ * can read it (登入, 加入群組, a friend's invite page; Gino, 2026-12-04), in the header's actions.
+ * A signed-in person's choice goes to the account, as on 我的 (changeLocale).
+ */
+export function PageLangSwitch({ ids }: { ids: { zh: string; en: string } }) {
+  const { locale } = useT();
+  return <LangSwitch value={locale} onChange={l => void changeLocale(l)} ids={ids} />;
 }

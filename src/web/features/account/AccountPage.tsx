@@ -20,6 +20,7 @@ import { Skeleton } from '../../components/Spinner';
 import { setViewportDebug, viewportDebugOn } from '../../components/ViewportDebug';
 import { APP_VERSION } from '../../config';
 import { appName } from '../../lib/brand';
+import { changeLocale } from '../../lib/changeLocale';
 import { downloadFile } from '../../lib/csv';
 import { errorMessage } from '../../lib/errors';
 import { useT } from '../../lib/i18n';
@@ -78,20 +79,13 @@ function IdentitySlip({ me }: { me: MeDTO }) {
 
 function LanguageSection() {
   const { t, locale } = useT();
-  async function change(l: Locale) {
-    try {
-      await actions.updateMe({ locale: l });
-    } catch (err) {
-      // The language already changed on this device; only saving it to the account failed.
-      showToast({ message: t('語言沒有存到帳號：{e}', 'The language was not saved to your account: {e}', { e: errorMessage(err) }), kind: 'error' });
-    }
-  }
   return (
     <Card title={t('語言', 'Language')}>
       <Segmented<Locale>
         label={t('語言', 'Language')}
         value={locale}
-        onChange={l => void change(l)}
+        // Saved to the account, as the switch on 登入, 加入群組 and invite pages does (changeLocale).
+        onChange={l => void changeLocale(l)}
         options={[
           // Each language is named in itself, in both UIs.
           { value: 'zh-TW', label: '中文', testId: 'account-lang-zh' },
@@ -242,6 +236,9 @@ export function AccountPage() {
       {/* A name-only account is one cleared Safari away from being lost: that comes first. */}
       {askEmail && <AddEmailCard user={user} />}
 
+      {/* 中文 / English near the top, where someone who cannot read the page finds it (Gino, 2026-12-04). */}
+      <LanguageSection />
+
       <Card>
         <ListRow
           href="/invite-friends"
@@ -259,8 +256,6 @@ export function AccountPage() {
       <NotificationsCard />
 
       <ProfileForm user={user} />
-
-      <LanguageSection />
 
       {/* Apple and Google for every account; the email and the password once the email is confirmed. */}
       <Card title={t('登入方式', 'Sign-in')}>
