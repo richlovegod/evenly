@@ -21,6 +21,7 @@ import { showToast } from '../../lib/toast';
 import { offerInstallOnce } from '../account/InstallCard';
 import { EmailSheet } from '../auth/EmailSheet';
 import { InAppHint } from '../auth/InAppHint';
+import { PageLangSwitch } from '../auth/LangSwitch';
 import { BarePage, clockTime, Dash, ErrorLine, LinkRow, Links, localDay, Note, Slip } from '../auth/Receipt';
 import { openGroup } from '../auth/session';
 import s from './Join.module.css';
@@ -117,7 +118,17 @@ export function ClaimPage({ token }: { token: string }) {
   }
 
   const band = (
-    <PageHeader large title={<Wordmark />} actions={signedIn ? <IconButton icon="close" label={t('回到總覽', 'Back to Home')} href="/" /> : undefined} />
+    <PageHeader
+      large
+      title={<Wordmark />}
+      actions={
+        <>
+          {/* 中文 / English: whoever the link was sent to may not read the page yet (Gino, 2026-12-04). */}
+          <PageLangSwitch ids={{ zh: 'claim-lang-zh', en: 'claim-lang-en' }} />
+          {signedIn ? <IconButton icon="close" label={t('回到總覽', 'Back to Home')} href="/" /> : null}
+        </>
+      }
+    />
   );
 
   if (load.state === 'loading') {

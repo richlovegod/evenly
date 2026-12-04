@@ -36,3 +36,12 @@
 @media (hover: hover) and (pointer: fine) {
   .opt[aria-pressed="false"]:hover { background: var(--yellow-t); }
 }
+
+/* The compact switch in a page header (PageLangSwitch): English as EN on a screen 360 px wide or
+   less, so the wordmark beside it keeps its room (measured in WebKit at 320 px, 2026-12-04). */
+.short { display: none; }
+@media (max-width: 360px) {
+  .compact .long { display: none; }
+  .compact .short { display: inline; }
+  .compact .opt { padding: 0 8px; }
+}
